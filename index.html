@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rasca Dulce - Petit Délice</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: linear-gradient(135deg, #3e2723 0%, #5d4037 50%, #3e2723 100%);
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .container { max-width: 80rem; margin: 0 auto; padding: 1rem; }
+    @media (min-width: 640px) { .container { padding: 2rem; } }
+    .grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 1024px) { 
+      .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .col-span-3 { grid-column: span 3 / span 3; }
+      .col-span-2 { grid-column: span 2 / span 2; }
+    }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .text-center { text-align: center; }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-3xl { font-size: 1.875rem; }
+    .text-4xl { font-size: 2.25rem; }
+    .text-5xl { font-size: 3rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border-2 { border-width: 2px; }
+    .border-3 { border-width: 3px; }
+    .border-4 { border-width: 4px; }
+    .p-2 { padding: 0.5rem; }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-8 { padding: 2rem; }
+    .p-10 { padding: 2.5rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .px-8 { padding-left: 2rem; padding-right: 2rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-8 { margin-bottom: 2rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .w-4 { width: 1rem; }
+    .w-6 { width: 1.5rem; }
+    .w-8 { width: 2rem; }
+    .w-12 { width: 3rem; }
+    .w-16 { width: 4rem; }
+    .w-20 { width: 5rem; }
+    .w-24 { width: 6rem; }
+    .w-full { width: 100%; }
+    .h-4 { height: 1rem; }
+    .h-6 { height: 1.5rem; }
+    .h-8 { height: 2rem; }
+    .h-12 { height: 3rem; }
+    .h-16 { height: 4rem; }
+    .h-20 { height: 5rem; }
+    .h-24 { height: 6rem; }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .top-4 { top: 1rem; }
+    .bottom-4 { bottom: 1rem; }
+    .left-2 { left: 0.5rem; }
+    .left-4 { left: 1rem; }
+    .right-4 { right: 1rem; }
+    .-top-2 { top: -0.5rem; }
+    .z-10 { z-index: 10; }
+    .opacity-20 { opacity: 0.2; }
+    .opacity-50 { opacity: 0.5; }
+    .hidden { display: none; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .max-h-96 { max-height: 24rem; }
+    .pr-2 { padding-right: 0.5rem; }
+    input, button { outline: none; border: none; }
+    input { font-family: inherit; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+    button { cursor: pointer; transition: all 0.2s; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:not(:disabled):hover { transform: scale(1.05); }
+    .hover\:scale-110:hover { transform: scale(1.1); }
+    .focus\:scale-105:focus { transform: scale(1.05); }
+    .focus\:outline-none:focus { outline: none; }
+    .transition-all { transition: all 0.2s; }
+    .transition-transform { transition: transform 0.2s; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    .animate-bounce { animation: bounce 1s infinite; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <div class="flex justify-center items-center gap-3 mb-3">
+        <svg class="w-12 h-12 animate-pulse" style="color: #d4a574;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" stroke-width="2"/>
+          <path d="M12 6v6l4 2" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h1 class="text-5xl font-bold tracking-tight" style="color: #fdf6e3; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+          Rasca Dulce
+        </h1>
+        <svg class="w-12 h-12 animate-pulse" style="color: #d4a574;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2l2 7h7l-5.5 4 2 7-5.5-4-5.5 4 2-7-5.5-4h7l2-7z" stroke-width="2"/>
+        </svg>
+      </div>
+      <p class="text-2xl font-semibold tracking-wide" style="color: #d4a574;">
+        ✨ Petit Délice ✨
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-6">
+      <!-- Scratch Card -->
+      <div class="lg:col-span-3">
+        <div id="scratchCard" class="rounded-3xl shadow-2xl p-8 border-4 relative overflow-hidden" style="background: linear-gradient(135deg, #f8f3ed 0%, #efe8dc 100%); border-color: #8d6e63; box-shadow: 0 20px 60px rgba(0,0,0,0.4);">
+          <div class="absolute top-4 left-4 w-16 h-16 rounded-full opacity-20" style="background: #d4a574;"></div>
+          <div class="absolute bottom-4 right-4 w-20 h-20 rounded-full opacity-20" style="background: #c19a6b;"></div>
+          
+          <!-- Initial State -->
+          <div id="initialState" class="text-center relative z-10">
+            <div class="rounded-3xl p-10 mb-8 shadow-lg relative" style="background: linear-gradient(135deg, #e8d5c4 0%, #d4a574 100%); border: 3px dashed #8d6e63;">
+              <svg class="w-8 h-8 absolute top-4 left-4 animate-pulse" style="color: #6d4c41;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M12 3l2 7 7 1-5 5 1 7-5-3-5 3 1-7-5-5 7-1 2-7z" stroke-width="2"/>
+              </svg>
+              <svg class="w-8 h-8 absolute top-4 right-4 animate-pulse" style="color: #6d4c41;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M12 3l2 7 7 1-5 5 1 7-5-3-5 3 1-7-5-5 7-1 2-7z" stroke-width="2"/>
+              </svg>
+              
+              <div class="w-24 h-24 mx-auto mb-6 rounded-2xl flex items-center justify-center shadow-lg transition-transform hover:scale-110" style="background: #6d4c41;">
+                <svg class="w-16 h-16" style="color: #fdf6e3;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" stroke-width="2"/>
+                </svg>
+              </div>
+              <h2 class="text-3xl font-bold mb-3" style="color: #3e2723;">
+                ¡Rasca para ganar!
+              </h2>
+              <p class="text-lg" style="color: #6d4c41;">Introduce los números de tus dados</p>
+            </div>
+            
+            <div class="space-y-6">
+<div class="mb-6">
+  <p class="text-sm font-semibold mb-3" style="color: #8d6e63;">
+    Selecciona el tipo de dados:
+  </p>
+  <div class="flex gap-3 justify-center">
+<button id="d6Btn" class="px-6 py-3 rounded-xl font-bold transition-all transform hover:scale-105 shadow-lg" style="background: #d4a574; color: #3e2723;">
+  🎲 TIRADA SIMPLE (1-6)
+</button>
+<button id="d12Btn" class="px-6 py-3 rounded-xl font-bold transition-all transform hover:scale-105 shadow-lg" style="background: #8d6e63; color: #fdf6e3;">
+  🎲 TIRADA PREMIUM (1-12)
+</button>
+  </div>
+</div>
+
+              <div class="grid grid-cols-3 gap-4" id="diceInputs">
+                <!-- Dice inputs will be generated by JS -->
+              </div>
+              <p class="text-sm font-semibold" style="color: #8d6e63;">
+<p id="diceInfo" class="text-sm font-semibold" style="color: #8d6e63;">
+  🎲 Números del 1 al 12 (máximo 6 dados)
+</p>
+              
+              <button id="revealBtn" class="w-full px-8 py-5 rounded-2xl font-bold text-xl transition-all transform hover:scale-105 shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed" style="background: linear-gradient(135deg, #d4a574 0%, #a67c52 100%); color: #fdf6e3; box-shadow: 0 10px 30px rgba(212, 165, 116, 0.4);">
+                🎲 Revelar Premio
+              </button>
+            </div>
+          </div>
+
+          <!-- Revealed State -->
+          <div id="revealedState" class="text-center relative z-10 hidden">
+            <div class="mb-8">
+              <h3 class="text-xl font-bold mb-4" style="color: #3e2723;">
+                🎲 Tus Dados
+              </h3>
+              <div id="diceDisplay" class="flex flex-wrap justify-center gap-3 mb-6">
+                <!-- Dice values will be displayed here -->
+              </div>
+              <div class="rounded-2xl px-8 py-4 inline-block shadow-xl" style="background: linear-gradient(135deg, #a67c52 0%, #8d6e63 100%); border: 3px solid #6d4c41;">
+                <span class="text-2xl font-bold" style="color: #fdf6e3;">
+                  Total: <span id="totalPoints">0</span> puntos
+                </span>
+              </div>
+            </div>
+
+            <div id="prizeBox" class="rounded-3xl p-10 mb-8 shadow-2xl relative overflow-hidden">
+              <!-- Prize display will be generated by JS -->
+            </div>
+
+            <button id="resetBtn" class="w-full px-8 py-5 rounded-2xl font-bold text-xl transition-all transform hover:scale-105 shadow-xl flex items-center justify-center gap-3 mx-auto" style="background: linear-gradient(135deg, #8d6e63 0%, #6d4c41 100%); color: #fdf6e3;">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" stroke-width="2" stroke-linecap="round"/>
+                <path d="M21 3v5h-5" stroke-width="2" stroke-linecap="round"/>
+                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" stroke-width="2" stroke-linecap="round"/>
+                <path d="M3 21v-5h5" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Nuevo Intento
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prize Management -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- Prize Table -->
+        <div class="rounded-2xl shadow-xl p-6 border-3" style="background: linear-gradient(135deg, #f8f3ed 0%, #efe8dc 100%); border-color: #8d6e63; border-width: 3px;">
+          <div class="flex justify-between items-center mb-5">
+            <h3 class="text-xl font-bold flex items-center gap-2" style="color: #3e2723;">
+              <svg class="w-6 h-6" style="color: #d4a574;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M6 9l6-6 6 6M6 9v12l6-3 6 3V9" stroke-width="2"/>
+              </svg>
+              Premios
+            </h3>
+            <button id="toggleEditorBtn" class="px-4 py-2 rounded-xl font-semibold transition-all transform hover:scale-105 shadow-lg" style="background: #d4a574; color: #3e2723;">
+              Editar
+            </button>
+          </div>
+          
+          <div id="prizeList" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+            <!-- Prize list will be generated by JS -->
+          </div>
+        </div>
+
+        <!-- Prize Editor -->
+        <div id="prizeEditor" class="rounded-2xl shadow-xl p-6 border-3 hidden" style="background: linear-gradient(135deg, #f8f3ed 0%, #efe8dc 100%); border-color: #8d6e63; border-width: 3px;">
+          <h3 id="editorTitle" class="text-lg font-bold mb-4" style="color: #3e2723;">
+            ➕ Nuevo Premio
+          </h3>
+          <div class="space-y-3">
+            <input id="emojiInput" type="text" placeholder="Emoji 🎁" maxlength="2" class="w-full px-4 py-3 border-2 rounded-xl text-center text-2xl" style="border-color: #8d6e63;">
+            <div class="grid grid-cols-2 gap-3">
+              <input id="minInput" type="number" placeholder="Puntos mín" class="px-4 py-3 border-2 rounded-xl font-semibold" style="border-color: #8d6e63;">
+              <input id="maxInput" type="number" placeholder="Puntos máx" class="px-4 py-3 border-2 rounded-xl font-semibold" style="border-color: #8d6e63;">
+            </div>
+            <input id="prizeInput" type="text" placeholder="Descripción del premio" class="w-full px-4 py-3 border-2 rounded-xl" style="border-color: #8d6e63;">
+            <button id="saveBtn" class="w-full py-3 rounded-xl font-bold transition-all transform hover:scale-105 shadow-lg" style="background: #d4a574; color: #3e2723;">
+              Agregar Premio
+            </button>
+            <button id="cancelBtn" class="w-full py-3 rounded-xl font-bold transition-all transform hover:scale-105 hidden" style="background: #8d6e63; color: #fff;">
+              Cancelar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+const prizesD12 = [
+  { min: 68, max: 72, prize: "🎨 Colección completa (Elekins/Sweet Pop/Animalia/Panmoji/Turroland)", emoji: "🎨" },
+  { min: 60, max: 67, prize: "🌙 Dulce Sueño (20.000€)", emoji: "🌙" },
+  { min: 55, max: 59, prize: "🍬 Picoteo Feliz (15.000€)", emoji: "🍬" },
+  { min: 48, max: 54, prize: "👑 Placer Supremo (10.000€)", emoji: "👑" },
+  { min: 42, max: 47, prize: "🎉 Combo Fiestuki (14.500€)", emoji: "🎉" },
+  { min: 36, max: 41, prize: "🍫 Combo Choco-Loco (8.000€)", emoji: "🍫" },
+  { min: 30, max: 35, prize: "🍭 Combo Goloso Goloso (16.500€)", emoji: "🍭" },
+  { min: 24, max: 29, prize: "🧁 Combo Azucaradito (7.000€)", emoji: "🧁" },
+  { min: 18, max: 23, prize: "🍰 Combo Cremosito (6.500€)", emoji: "🍰" },
+  { min: 12, max: 17, prize: "💝 Combo Mimosito (5.000€)", emoji: "💝" },
+  { min: 6, max: 11, prize: "🎁 Gran Tentación (2.000€)", emoji: "🎁" }
+];
+
+const prizesD6 = [
+  { min: 34, max: 36, prize: "👑 Placer Supremo (10.000€)", emoji: "👑" },
+  { min: 30, max: 33, prize: "🍫 Combo Choco-Loco (8.000€)", emoji: "🍫" },
+  { min: 26, max: 29, prize: "🧁 Combo Azucaradito (7.000€)", emoji: "🧁" },
+  { min: 22, max: 25, prize: "🍰 Combo Cremosito (6.500€)", emoji: "🍰" },
+  { min: 18, max: 21, prize: "💝 Combo Mimosito (5.000€)", emoji: "💝" },
+  { min: 14, max: 17, prize: "🎊 Fiesta Azúcar (1.500€)", emoji: "🎊" },
+  { min: 10, max: 13, prize: "✨ Chispa Dulce (1.000€)", emoji: "✨" },
+  { min: 6, max: 9, prize: "🍪 Dúo Dulce (500€)", emoji: "🍪" }
+];
+
+let diceType = 'd12'; // Tipo de dado actual: 'd6' o 'd12'
+let maxDiceValue = 12; // Valor máximo del dado actual
+    let diceValues = ['', '', '', '', '', ''];
+let prizes = [...prizesD12];
+    let isRevealed = false;
+    let editingIndex = null;
+
+    function renderDiceInputs() {
+      const container = document.getElementById('diceInputs');
+      container.innerHTML = '';
+      for (let i = 0; i < 6; i++) {
+        const div = document.createElement('div');
+        div.className = 'relative';
+        div.innerHTML = `
+<input type="number" min="1" max="${maxDiceValue}" value="${diceValues[i]}" data-index="${i}" placeholder="${i + 1}" class="dice-input w-full px-4 py-4 border-3 rounded-2xl focus:outline-none text-center font-bold text-2xl shadow-lg transition-all focus:scale-105" style="border-color: #8d6e63; border-width: 3px; background: white; color: #3e2723;">
+          <span class="absolute -top-2 left-2 px-2 py-0.5 rounded text-xs font-bold" style="background: #d4a574; color: #3e2723;">
+            Dado ${i + 1}
+          </span>
+        `;
+        container.appendChild(div);
+      }
+      
+      document.querySelectorAll('.dice-input').forEach(input => {
+        input.addEventListener('input', (e) => {
+          const idx = parseInt(e.target.dataset.index);
+          const val = e.target.value;
+if (val === '' || (parseInt(val) >= 1 && parseInt(val) <= maxDiceValue)) {
+            diceValues[idx] = val;
+          } else {
+            e.target.value = diceValues[idx];
+          }
+          updateRevealButton();
+        });
+      });
+    }
+
+    function updateRevealButton() {
+      const btn = document.getElementById('revealBtn');
+      const hasValues = diceValues.some(d => d !== '');
+      btn.disabled = !hasValues;
+    }
+
+    function handleReveal() {
+      const validDices = diceValues.filter(d => d !== '').map(d => parseInt(d));
+      if (validDices.length === 0) return;
+
+      const total = validDices.reduce((sum, val) => sum + val, 0);
+      const prize = prizes.find(p => total >= p.min && total <= p.max);
+
+      // Display dice
+      const diceDisplay = document.getElementById('diceDisplay');
+      diceDisplay.innerHTML = validDices.map(dice => `
+        <div class="rounded-2xl px-6 py-4 border-3 shadow-lg transition-transform hover:scale-110" style="background: #e8d5c4; border-color: #8d6e63; border-width: 3px;">
+          <span class="font-mono font-bold text-3xl" style="color: #3e2723;">${dice}</span>
+        </div>
+      `).join('');
+
+      // Display total
+      document.getElementById('totalPoints').textContent = total;
+
+      // Display prize
+      const prizeBox = document.getElementById('prizeBox');
+      if (prize) {
+        prizeBox.style.background = 'linear-gradient(135deg, #d4a574 0%, #c19a6b 100%)';
+        prizeBox.innerHTML = `
+          <svg class="w-12 h-12 absolute top-4 left-4 animate-bounce" style="color: #fdf6e3; opacity: 0.7;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M12 3l2 7 7 1-5 5 1 7-5-3-5 3 1-7-5-5 7-1 2-7z" stroke-width="2"/>
+          </svg>
+          <svg class="w-12 h-12 absolute top-4 right-4 animate-bounce" style="color: #fdf6e3; opacity: 0.7;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M12 3l2 7 7 1-5 5 1 7-5-3-5 3 1-7-5-5 7-1 2-7z" stroke-width="2"/>
+          </svg>
+          <svg class="w-12 h-12 absolute bottom-4 left-4 animate-bounce" style="color: #fdf6e3; opacity: 0.7;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M12 3l2 7 7 1-5 5 1 7-5-3-5 3 1-7-5-5 7-1 2-7z" stroke-width="2"/>
+          </svg>
+          <svg class="w-12 h-12 absolute bottom-4 right-4 animate-bounce" style="color: #fdf6e3; opacity: 0.7;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M12 3l2 7 7 1-5 5 1 7-5-3-5 3 1-7-5-5 7-1 2-7z" stroke-width="2"/>
+          </svg>
+          <svg class="w-20 h-20 mx-auto mb-6 animate-pulse" style="color: #fdf6e3;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M6 9l6-6 6 6M6 9v12l6-3 6 3V9" stroke-width="2"/>
+          </svg>
+          <h2 class="text-4xl font-bold mb-4" style="color: #fdf6e3;">¡FELICIDADES!</h2>
+          <div class="text-5xl mb-3">${prize.emoji}</div>
+          <p class="text-2xl font-bold" style="color: #fdf6e3;">${prize.prize}</p>
+        `;
+      } else {
+        prizeBox.style.background = 'linear-gradient(135deg, #8d6e63 0%, #6d4c41 100%)';
+        prizeBox.innerHTML = `
+          <svg class="w-20 h-20 mx-auto mb-6 animate-pulse" style="color: #fdf6e3;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M6 9l6-6 6 6M6 9v12l6-3 6 3V9" stroke-width="2"/>
+          </svg>
+          <h2 class="text-4xl font-bold mb-4" style="color: #fdf6e3;">¡Sigue Intentando!</h2>
+          <div class="text-5xl mb-3">😊</div>
+          <p class="text-2xl font-bold" style="color: #fdf6e3;">No hay premio esta vez</p>
+        `;
+      }
+
+      document.getElementById('initialState').classList.add('hidden');
+      document.getElementById('revealedState').classList.remove('hidden');
+      isRevealed = true;
+    }
+
+    function handleReset() {
+      diceValues = ['', '', '', '', '', ''];
+      document.getElementById('initialState').classList.remove('hidden');
+      document.getElementById('revealedState').classList.add('hidden');
+      isRevealed = false;
+      renderDiceInputs();
+      updateRevealButton();
+    }
+
+    function renderPrizeList() {
+      const container = document.getElementById('prizeList');
+      const showEditor = !document.getElementById('prizeEditor').classList.contains('hidden');
+      
+      container.innerHTML = prizes.map((p, idx) => `
+        <div class="rounded-xl px-4 py-3 flex justify-between items-center shadow-md border-2" style="background: linear-gradient(135deg, #e8d5c4 0%, #d4a574 100%); border-color: #a67c52;">
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-2xl">${p.emoji}</span>
+              <span class="font-bold text-lg" style="color: #3e2723;">${p.min}-${p.max} pts</span>
+            </div>
+            <p class="text-sm font-medium" style="color: #6d4c41;">${p.prize}</p>
+          </div>
+          ${showEditor ? `
+            <div class="flex gap-2">
+              <button onclick="editPrize(${idx})" class="p-2 rounded-lg shadow transition-transform hover:scale-110" style="background: #a67c52; color: #fff;">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke-width="2"/>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke-width="2"/>
+                </svg>
+              </button>
+              <button onclick="deletePrize(${idx})" class="p-2 rounded-lg shadow transition-transform hover:scale-110" style="background: #8d6e63; color: #fff;">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <polyline points="3 6 5 6 21 6" stroke-width="2"/>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke-width="2"/>
+                </svg>
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    function toggleEditor() {
+      const editor = document.getElementById('prizeEditor');
+      const btn = document.getElementById('toggleEditorBtn');
+      editor.classList.toggle('hidden');
+      btn.textContent = editor.classList.contains('hidden') ? 'Editar' : 'Ocultar';
+      renderPrizeList();
+    }
+
+    function editPrize(idx) {
+      editingIndex = idx;
+      const prize = prizes[idx];
+      document.getElementById('emojiInput').value = prize.emoji;
+      document.getElementById('minInput').value = prize.min;
+      document.getElementById('maxInput').value = prize.max;
+      document.getElementById('prizeInput').value = prize.prize;
+      document.getElementById('editorTitle').textContent = '✏️ Editar Premio';
+      document.getElementById('saveBtn').textContent = 'Actualizar';
+      document.getElementById('cancelBtn').classList.remove('hidden');
+    }
+
+    function deletePrize(idx) {
+      prizes.splice(idx, 1);
+      renderPrizeList();
+    }
+
+    function savePrize() {
+      const emoji = document.getElementById('emojiInput').value || '🎁';
+      const min = parseInt(document.getElementById('minInput').value);
+      const max = parseInt(document.getElementById('maxInput').value);
+      const prize = document.getElementById('prizeInput').value;
+
+      if (!min || !max || !prize) return;
+
+      if (editingIndex !== null) {
+        prizes[editingIndex] = { min, max, prize, emoji };
+        editingIndex = null;
+      } else {
+        prizes.push({ min, max, prize, emoji });
+      }
+
+      prizes.sort((a, b) => b.min - a.min);
+      clearEditor();
+      renderPrizeList();
+    }
+
+    function clearEditor() {
+      document.getElementById('emojiInput').value = '';
+      document.getElementById('minInput').value = '';
+      document.getElementById('maxInput').value = '';
+      document.getElementById('prizeInput').value = '';
+      document.getElementById('editorTitle').textContent = '➕ Nuevo Premio';
+      document.getElementById('saveBtn').textContent = 'Agregar Premio';
+      document.getElementById('cancelBtn').classList.add('hidden');
+      editingIndex = null;
+    }
+
+function setDiceType(type) {
+  diceType = type;
+  maxDiceValue = type === 'd6' ? 6 : 12;
+  prizes = type === 'd6' ? [...prizesD6] : [...prizesD12];
+  
+  // Actualizar estilos de botones
+  const d6Btn = document.getElementById('d6Btn');
+  const d12Btn = document.getElementById('d12Btn');
+  
+  if (type === 'd6') {
+    d6Btn.style.background = '#d4a574';
+    d6Btn.style.color = '#3e2723';
+    d12Btn.style.background = '#8d6e63';
+    d12Btn.style.color = '#fdf6e3';
+  } else {
+    d6Btn.style.background = '#8d6e63';
+    d6Btn.style.color = '#fdf6e3';
+    d12Btn.style.background = '#d4a574';
+    d12Btn.style.color = '#3e2723';
+  }
+  
+  // Actualizar texto informativo
+  const diceInfo = document.getElementById('diceInfo');
+  diceInfo.textContent = type === 'd6' 
+    ? '🎲 Números del 1 al 6 (máximo 6 dados)'
+    : '🎲 Números del 1 al 12 (máximo 6 dados)';
+  
+  // Resetear valores y actualizar
+  diceValues = ['', '', '', '', '', ''];
+  renderDiceInputs();
+  renderPrizeList();
+  updateRevealButton();
+}
+
+    // Event listeners
+    document.getElementById('revealBtn').addEventListener('click', handleReveal);
+    document.getElementById('resetBtn').addEventListener('click', handleReset);
+    document.getElementById('toggleEditorBtn').addEventListener('click', toggleEditor);
+    document.getElementById('saveBtn').addEventListener('click', savePrize);
+    document.getElementById('cancelBtn').addEventListener('click', clearEditor);
+document.getElementById('d6Btn').addEventListener('click', () => setDiceType('d6'));
+document.getElementById('d12Btn').addEventListener('click', () => setDiceType('d12'));
+
+    // Initialize
+    renderDiceInputs();
+    renderPrizeList();
+    updateRevealButton();
+setDiceType('d12');
+  </script>
+</body>
+</html>
